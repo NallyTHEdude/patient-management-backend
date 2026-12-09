@@ -54,4 +54,11 @@ public class PatientService {
 
         return PatientMapper.toDTO(updatedPatient);
     }
+
+    public void deletePatient(UUID id) {
+        Patient patientToDelete = patientRepository.findById(id).orElseThrow(
+                () -> new PatientNotFoundException("Patient not found with ID: " + id)
+        );
+        patientRepository.delete(patientToDelete);
+    }
 }
